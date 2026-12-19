@@ -1,0 +1,28 @@
+# 雪线 · Snowline
+
+[在线使用 · Open the guide](https://snowline-ski.partedthistle2.chatgpt.site)
+
+双板滑雪中英双语指南。打开 `index.html`，从学习路线进入，或按动作、问题和考核名称搜索。动画支持暂停、逐步观察、慢放、镜像与多视角切换。右上角可切换语言。
+
+A mobile-friendly alpine skiing guide in Chinese and English. Start with wedge turns, progress to parallel skiing, or explore carving, bumps and powder. Search in either language.
+
+- 135 drills including 77 animations
+- 101 troubleshooting topics and 58 PSIA Alpine assessment activities
+- Video links including a Deb Armstrong collection
+- Hourly upper-mountain forecasts for 399 US ski areas and sectors across 36 states
+
+## 本地运行 · Run locally
+
+直接用浏览器打开 `index.html` 即可离线查看教学和动画。视频和更新天气需要网络。语言、练习记录和天气缓存保存在当前浏览器中。
+
+Open `index.html` directly or run `python3 -m http.server 8000` in this directory and visit http://localhost:8000. All CSS, JavaScript, animation code and lesson data are embedded in the HTML. No build step or API key is required.
+
+## GitHub Pages
+
+In Settings → Pages, choose **Deploy from a branch**, then **main** and **/ (root)**. Save the settings. The empty `.nojekyll` file enables direct static hosting.
+
+## 数据来源 · Data credits
+
+- [Open-Meteo](https://open-meteo.com/) model forecasts. Wind is measured at model height 10 m. Check local lift notices and mountain conditions.
+- Forecast points derived from [OpenSkiMap](https://openskimap.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Download the point dataset under **Summit weather → Map credits & downloads**.
+- Teaching videos are linked to their original publishers. Check the relevant PSIA division for current assessment requirements.
