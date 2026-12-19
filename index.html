@@ -1,4 +1,10 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雪线 · 双板滑雪指南</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png">
+<meta name="theme-color" content="#07394a">
+<meta name="apple-mobile-web-app-title" content="Snowline">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>雪线 · 双板滑雪指南</title><style>
 
 *{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#112e42;font:16px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}main{max-width:1040px;margin:auto;padding:12px}header,.row,nav,.ctrl{display:flex;align-items:center;gap:7px}header,.row{justify-content:space-between}header{margin:0 0 12px;font-weight:800}small,.en{color:#537183;font-size:12px;letter-spacing:.5px}button,select,a{font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;background:white;border:1px solid #d4e1e5;border-radius:11px;padding:8px 11px;min-height:42px;touch-action:manipulation}button.on,.dark{color:white;background:#10364b;border-color:#10364b}button:active{transform:scale(.97)}article,aside{background:white;border-radius:20px;padding:16px;box-shadow:0 4px 16px #23485c09}h1{font-size:25px;line-height:1.3;margin:0}h3{font-size:16px;margin:14px 0 6px}p{margin:5px 0}#stage{position:relative;background:#e7f2f8;border-radius:15px;overflow:hidden;margin-top:10px}canvas{width:100%;display:block}#views{display:flex;gap:4px;justify-content:center;margin:8px 0}#views button{flex:1;padding:4px;min-height:36px;font-size:13px}.ctrl>*{flex:1;padding:6px 2px}input{width:100%;accent-color:#008576;margin:12px 0;height:16px}#steps{display:grid;grid-template-columns:1fr 1fr;gap:6px}#steps button{text-align:left;padding:6px 8px;font-size:13px}#steps .on{background:#daf5ed;color:#006c5c;border-color:#56b9aa}#cue{color:#006f64;font-size:21px;font-weight:800}#focus{padding:10px 12px;background:#edf7f5;border-radius:12px;min-height:70px}#bad{background:#fff2eb;color:#933819;border-radius:12px;padding:10px 12px;margin:10px 0}#compare.on{background:#ad3925;border-color:#ad3925}aside{margin-top:12px}nav{margin-top:10px}nav button{flex:1}a{display:block;text-decoration:none;color:#00665e;margin:8px 0}dialog{width:min(94%,480px);border:0;border-radius:18px;color:inherit;padding:16px}dialog::backdrop{background:#092c40a6}#menu button{width:100%;text-align:left;margin:3px 0}#menu small{float:right}footer{font-size:13px;padding:16px 6px;color:#496474}summary{cursor:pointer;font-weight:700}details{margin-top:15px}#tag{font-size:12px;color:#087367;font-weight:700}#logo{font-size:19px;letter-spacing:2px}
 @media(min-width:820px){section{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}aside{margin:0}main{padding:20px}#cue{font-size:24px}article,aside{padding:22px}}
@@ -222,6 +228,11 @@ html[lang=en] #hub .hero h1{font-size:24px}}
 #hub #wx .wxfoot details[open] summary:after{transform:rotate(225deg)}
 #hub #wx .wxfoot details div{display:flex;gap:0 16px;flex-wrap:wrap}
 #hub #wx .wxfoot details a{text-decoration:underline;text-underline-offset:3px}
+#hub #appInstall button{display:flex;align-items:center;gap:12px;background:#e0f1f0;border:0;border-radius:15px;color:#085854;font-size:16px;width:100%;margin-top:16px;padding:10px 14px}
+#appInstall img{border-radius:10px}
+#appInstall svg{margin-left:auto;width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#installHelp{padding:12px 8px;color:#355367;font-size:14px}
+html[lang=en] .appZh,html:not([lang=en]) .appEn{display:none}
 </style><main><header class="mast"><button onclick="mapUI.back()">‹ 返回</button><strong>动作练习</strong><button onclick="mapUI.root()">首页</button><button class="lang" type="button" onclick="toggleLang()">EN</button></header><div id="pathbar"><button id="openHub" onclick="hubOpen()">问题与练习</button><select id="branch" aria-label="按类别选练" onchange="load(+this.value)"></select><button onclick="el('plan').showModal();resume=running;pause()">从哪开始？</button></div>
 <dialog id="plan"><div class="row"><b>今天练什么？</b><button onclick="el('plan').close()">关闭</button></div>
 <p>先看自己能不能在两边都转弯、随时停住。每趟选一个动作，练几次，再滑一段平常的弯。</p>
@@ -284,7 +295,7 @@ function swapText(n){
  if(x!==y){originals.set(n,[x,y]);n.nodeValue=y}
 }
 function localize(root){
- if(root.nodeType===3){if(!root.parentElement?.closest('style,script,#plan,.lang,#wx'))swapText(root);return}
+ if(root.nodeType===3){if(!root.parentElement?.closest('style,script,#plan,.lang,#wx,#appInstall'))swapText(root);return}
  if(root.nodeType!==1||root.closest('style,script,#plan'))return
  function attr(e){
  if(e.matches('.lang')){
@@ -1667,6 +1678,36 @@ async function load(force=false){
 return {load,draw,choose(){term=region='';filtering=true;draw()},close(){filtering=false;draw()},filter:listResorts,reset:resetFilter,select(i){filtering=false;index=i;day=0;write('resort',keyOf(i));load()},units(){us=!us;write('units',us?'us':'metric');draw()},day(i){day=i;draw()},hours(){all=!all;draw()},open(){filtering=false;day=0;load()}}
 })()
 
+const snowInstall=(()=>{
+ let promptEvent=null,installed=false
+ const standalone=matchMedia('(display-mode: standalone)')
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const update=()=>{
+   const box=document.getElementById('appInstall')
+   if(box)box.hidden=installed||standalone.matches||!!navigator.standalone
+ }
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptEvent=event;update()})
+ window.addEventListener('appinstalled',()=>{installed=true;promptEvent=null;update()})
+ standalone.addEventListener?.('change',update)
+ if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:'){
+   navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
+ }
+ function card(){
+   if(installed||standalone.matches||navigator.standalone||location.protocol==='file:')return ''
+   return '<section id="appInstall"><button type="button" aria-controls="installHelp" aria-expanded="false" onclick="snowInstall.start(this)"><img src="./icons/icon-192.png" width="40" height="40" alt=""><span class="appZh">安装雪线 App</span><span class="appEn">Install Snowline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button><div id="installHelp" hidden>'+ (ios?
+   '<span class="appZh">用 Safari 打开此页面，点分享 → 添加到主屏幕。若看到“作为网页 App 打开”，请开启，再点“添加”。</span><span class="appEn">In Safari, tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</span>':
+   '<span class="appZh">在 Chrome 或 Edge 中打开此页面，从浏览器菜单选择“安装应用”或“添加到主屏幕”。电脑上也可以点击地址栏的安装图标。</span><span class="appEn">Open in Chrome or Edge and choose Install app or Add to Home screen from the browser menu. On desktop, look for the install icon in the address bar.</span>')+'</div></section>'
+ }
+ async function start(button){
+   if(promptEvent){
+     const evt=promptEvent;promptEvent=null
+     try{await evt.prompt();if((await evt.userChoice).outcome==='accepted'){installed=true;update()}return}catch{}
+   }
+   const help=document.getElementById('installHelp')
+   if(help){help.hidden=!help.hidden;button.setAttribute('aria-expanded',String(!help.hidden));if(!help.hidden)help.scrollIntoView({block:'nearest'})}
+ }
+ return {card,start}
+})()
 const mapUI=(()=>{
 const debSeen=new Set(),debChannel='https://www.youtube.com/@DebArmstrongSkiStrong'
 let debLocal=true
@@ -1746,7 +1787,7 @@ function home(){
  tile('play',names[2],'Deb 专题与动作示范',entry('index',2))+
  tile('exam',names[4],'Level I–III · 58 项',entry('index',4))+
  tile('peak','上雪准备','装备、安全与术语',entry('safety'))+
- tile('book',names[3],'按来源查阅',entry('index',3))+'</div><div class="foot">雪线　·　停在安全的地方再看手机</div>'
+ tile('book',names[3],'按来源查阅',entry('index',3))+'</div>'+snowInstall.card()+'<div class="foot">雪线　·　停在安全的地方再看手机</div>'
 }
 const routeList=n=>stages[n][2].map(j=>item(String(j+1).padStart(2,'0'),tracks[j][1],tracks[j][2],entry('route',j))).join('')
 function lessons(n){let r=tracks[n],seq=r[4].map(v=>v-1)

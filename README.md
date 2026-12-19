@@ -26,3 +26,9 @@ In Settings → Pages, choose **Deploy from a branch**, then **main** and **/ (r
 - [Open-Meteo](https://open-meteo.com/) model forecasts. Wind is measured at model height 10 m. Check local lift notices and mountain conditions.
 - Forecast points derived from [OpenSkiMap](https://openskimap.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Download the point dataset under **Summit weather → Map credits & downloads**.
 - Teaching videos are linked to their original publishers. Check the relevant PSIA division for current assessment requirements.
+
+## 安装到主屏幕 · Install
+
+在手机浏览器打开网站，点击首页底部的「安装雪线 App」。iPhone 和 iPad 在 Safari 中点「分享」→「添加到主屏幕」。首次联网打开后，等待页面资源缓存完成。训练和动画支持离线查看，天气更新及视频需要联网。
+
+Use the Install Snowline button on the home screen or the browser’s install menu. On iOS use Safari → Share → Add to Home Screen. Serve the entire directory over HTTPS or localhost. The manifest, icons and service worker use relative URLs so the app supports a GitHub Pages subdirectory. If the cached file list changes, increment the cache version in `sw.js`.
