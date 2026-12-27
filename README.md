@@ -32,3 +32,7 @@ In Settings → Pages, choose **Deploy from a branch**, then **main** and **/ (r
 在手机浏览器打开网站，点击首页底部的「安装雪线 App」。iPhone 和 iPad 在 Safari 中点「分享」→「添加到主屏幕」。首次联网打开后，等待页面资源缓存完成。训练和动画支持离线查看，天气更新及视频需要联网。
 
 Use the Install Snowline button on the home screen or the browser’s install menu. On iOS use Safari → Share → Add to Home Screen. Serve the entire directory over HTTPS or localhost. The manifest, icons and service worker use relative URLs so the app supports a GitHub Pages subdirectory. If the cached file list changes, increment the cache version in `sw.js`.
+
+## 雪板保养 · Ski care
+
+The offline guide includes waxing intervals, edge care, a storage checklist and an alpine binding reference calculator. The calculator uses the [Armada Technical Manual 2022/23, pp. 68–69](https://www.snowcountry.eu/media/wysiwyg/SnowHow/ski-bindings/manuals/Armada_technical_manual_2023.pdf#page=68) for types I–III and refers skiers under 22 kg to a shop. A technician must check compatibility and test the actual release torques with the skier’s boots.

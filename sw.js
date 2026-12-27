@@ -1,6 +1,6 @@
 const base = self.registration.scope
 const prefix = 'snowline-app:' + new URL(base).pathname + ':'
-const version = prefix + '1'
+const version = prefix + '2'
 const files = ['./','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','icons/icon-32.png']
 const paths = new Set(files.map(f => new URL(f,base).href))
 self.addEventListener('install', event => {
